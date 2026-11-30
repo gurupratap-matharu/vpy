@@ -36,6 +36,7 @@ class Command(BaseCommand):
             self.get_arrival_pages(),
             self.get_other_pages(),
         ]
+        items = [x for x in items if x is not None]
 
         title = random.choice(
             (
