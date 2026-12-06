@@ -122,6 +122,11 @@
         {{ page.destinations }}
       </section>
     {% endif %}
+    {% if page.routes %}
+      <section class="py-3">
+        {{ page.routes }}
+      </section>
+    {% endif %}
     {% if page.info %}
       <section class="py-3" id="info">
         {{ page.info }}
