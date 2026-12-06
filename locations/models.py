@@ -36,6 +36,7 @@ from base.forms import PageFeedbackForm, SuggestionForm
 from base.models import BasePage
 from base.templatetags.base_extras import gs_format
 from base.validators import validate_lat_lng, validate_phone
+from trips.models import Route
 
 
 logger = logging.getLogger(__name__)
@@ -902,6 +903,7 @@ class RoutePage(BasePage):
         ctx["suggestion_form"] = self.get_suggestion_form()
         ctx["route"], ctx["trips"] = self.get_route_trips()
         ctx["route_ctx"] = route_ctx = self.get_route_ctx()
+        ctx["price_chart"], ctx["departure_chart"] = self.get_chart_data()
         ctx["faq_html"] = self.get_faq(route_ctx)
         return ctx
 
@@ -952,6 +954,12 @@ class RoutePage(BasePage):
     def get_faq(self, ctx: dict) -> tuple[str, list]:
         self.faq_html = render_to_string("locations/route_page_faq.html", {"route": ctx})
         return self.faq_html
+
+    def get_chart_data(self) -> tuple:
+        price_chart = Route.objects.get_price_distribution(self.route_obj)
+        departure_chart = Route.objects.get_departure_distribution(self.route_obj)
+
+        return price_chart, departure_chart
 
     def ld_entity(self):
         page_schema = json.dumps(
