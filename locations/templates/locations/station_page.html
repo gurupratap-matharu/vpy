@@ -80,6 +80,9 @@
         </div>
       </section>
     {% endif %}
+    {% if page.intro %}
+      <p class="text-sm">{{ page.intro }}</p>
+    {% endif %}
     <section class="sticky-top adaptive-bg">
       <ul class="nav nav-underline border-bottom text-sm" id="scrollnav">
         <li class="nav-item">
@@ -101,7 +104,7 @@
     </section>
     <section class="py-3" id="servicios">
       <h2 class="fs-5">{% translate "Servicios disponibles" %}</h2>
-      <div class="row row-cols-1 row-cols-md-3">
+      <div class="row row-cols-1 row-cols-md-3 text-sm">
         {% for service in page.services.all %}
           <div class="col p-2">
             <svg class="me-2" width="24" height="24" fill="currentColor" aria-hidden="true">
@@ -113,8 +116,13 @@
       </div>
     </section>
     {% if page.companies %}
-      <section class="mb-3">
+      <section class="py-3">
         {{ page.companies }}
+      </section>
+    {% endif %}
+    {% if page.routes %}
+      <section class="text-sm py-3" id="horarios">
+        {{ page.routes }}
       </section>
     {% endif %}
     {% if page.info %}
@@ -122,27 +130,11 @@
         {{ page.info }}
       </section>
     {% endif %}
-    <section class="py-3" id="info">
-      <h2 class="fs-5">{% translate "Información Útil" %}</h2>
-      {% if page.phone %}
-        <h3 class="fs-6">{% translate "Teléfono" %}</h3>
-        <a class="icon-link mb-3" href="tel:{{ page.phone }}">{{ page.phone }}
-          <svg width="16" height="16" fill="currentColor" aria-hidden="true">
-            <use xlink:href="{% static 'assets/icons/icons.svg' %}#telephone-outbound" />
-          </svg>
-        </a>
-      {% endif %}
-      {% if page.address %}
-        <h3 class="fs-6">{% translate "Dirección" %}</h3>
-        {{ page.address }}
-      {% endif %}
-      {% if page.directions %}
-        <h3 class="fs-6 mt-3">{% translate "¿Cómo llegar?" %}</h3>
-        {{ page.directions }}
-      {% endif %}
-    </section>
     <section class="py-3" id="horarios">
       <h2 class="fs-5">{% translate "Horarios" %}</h2>
+      <p class="text-sm text-body-secondary">
+        {% translate "Aunque la terminal está abierta las 24hs para abordar un bus los comercios locales suelen seguir este horario." %}
+      </p>
       <div class="row text-sm">
         {% for day in page.opening_hours.all %}
           <div class="col-5 col-sm-3 {% if day.weekday == today %}fw-bold{% endif %}">
@@ -161,21 +153,16 @@
     {% if page.image %}
       <section class="py-3">
         <h2 class="fs-5">{% translate "Galería" %}</h2>
-        <div class="row">
-          <div class="col-sm-4 mb-3">
-            {% picture page.image original format-avif loading="lazy" class="img-fluid border-radius-xl shadow-xl" %}
-          </div>
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+          <div class="col">{% picture page.image original format-avif loading="lazy" class="img-fluid rounded-3 shadow" %}</div>
           {% for item in page.gallery_images.all %}
-            <div class="col-sm-4 mb-3">
-              {% picture item.image original format-avif loading="lazy" class="img-fluid border-radius-xl shadow-xl" %}
-            </div>
+            <div class="col">{% picture item.image original format-avif loading="lazy" class="img-fluid rounded-3 shadow" %}</div>
           {% endfor %}
         </div>
       </section>
     {% endif %}
     {% if page.body %}
       <section class="py-3">
-        <h2 class="fs-5">{% translate "Sobre el terminal" %}</h2>
         {{ page.body }}
       </section>
     {% endif %}
@@ -203,15 +190,9 @@
       </section>
     {% endif %}
     <section class="py-3">
-      {% include "includes/advice.html" %}
-    </section>
-    <section class="py-3">
       {% include "includes/company-logos.html" %}
     </section>
-    <section class="py-3">
-      {% include "includes/mission.html" %}
-    </section>
-    <section class="py-3">
+    <section class="py-3 py-md-5">
       <div class="row mb-3">
         <div class="col-md-3">
           <p class="fw-bold">{% translate "¿Te fue útil esta página?" %}</p>
