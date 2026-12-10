@@ -21,13 +21,11 @@ class Command(BaseCommand):
         self.stop_name = self.stop_obj.name
         self.station_page = StationPage.objects.get(code=code)
 
-        links = self.get_routes()
-        print(f"links:{links}")
-        # self.station_page.routes = [self.get_routes()]
+        self.station_page.routes = [self.get_routes()]
 
-        # revision = self.station_page.save_revision()
-        # if self.station_page.live:
-        #     revision.publish()
+        revision = self.station_page.save_revision()
+        if self.station_page.live:
+            revision.publish()
 
         self.success(f"Added {self.created} links")
 
